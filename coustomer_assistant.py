@@ -23,10 +23,18 @@ st.set_page_config(
 col1, col2, col3 = st.columns([1, 4, 1])
 
 with col1:
-    st.image(str("innomatics_logo.jpeg"), width=200)
+    innomatics_logo = BASE_DIR / "innomatics_logo.jpeg"
+    if innomatics_logo.is_file():
+        st.image(str(innomatics_logo), width=200)
+    else:
+        st.caption("Innomatics logo")
 
 with col3:
-    st.image(str("svecw_logo.jpg"), width=200)
+    svecw_logo = BASE_DIR / "svecw_logo.jpg"
+    if svecw_logo.is_file():
+        st.image(str(svecw_logo), width=200)
+    else:
+        st.caption("SVECW logo")
 
 
 st.title("👩‍💻Customer Support Assistant")
