@@ -1,11 +1,18 @@
 import os
+from pathlib import Path
 import streamlit as st
 from dotenv import load_dotenv
 from groq import Groq
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 
-api_key=os.getenv("GROQ_API_KEY")
+api_key = os.getenv("GROQ_API_KEY")
+if not api_key:
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        api_key = None
 
 st.set_page_config(
     page_title="Customer Support Assistant",
@@ -16,10 +23,10 @@ st.set_page_config(
 col1, col2, col3 = st.columns([1, 4, 1])
 
 with col1:
-    st.image("innomatics_logo.jpeg", width=200)
+    st.image(str(BASE_DIR / "innomatics_logo.jpeg"), width=200)
 
 with col3:
-    st.image("svecw_logo.jpg", width=200)
+    st.image(str(BASE_DIR / "svecw_logo.jpg"), width=200)
 
 
 st.title("👩‍💻Customer Support Assistant")
