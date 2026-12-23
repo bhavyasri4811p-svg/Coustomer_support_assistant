@@ -23,10 +23,10 @@ st.set_page_config(
 col1, col2, col3 = st.columns([1, 4, 1])
 
 with col1:
-    st.image(str(BASE_DIR / "innomatics_logo.jpeg"), width=200)
+    st.image(str("innomatics_logo.jpeg"), width=200)
 
 with col3:
-    st.image(str(BASE_DIR / "svecw_logo.jpg"), width=200)
+    st.image(str("svecw_logo.jpg"), width=200)
 
 
 st.title("👩‍💻Customer Support Assistant")
